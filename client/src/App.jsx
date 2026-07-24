@@ -1,122 +1,222 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const statusCards = [
+    { title: "Frontend", status: "Running", icon: "🌐" },
+    { title: "Backend API", status: "Healthy", icon: "🟢" },
+    { title: "Docker", status: "2 Containers", icon: "🐳" },
+    { title: "Jenkins", status: "Pipeline Success", icon: "⚙️" },
+    { title: "AWS EC2", status: "Active", icon: "☁️" },
+    { title: "Docker Hub", status: "Images Available", icon: "📦" },
+  ];
+
+  const technologies = [
+    "React",
+    "Node.js",
+    "Express",
+    "Docker",
+    "Jenkins",
+    "GitHub",
+    "Docker Hub",
+    "AWS EC2",
+  ];
+
+  const highlights = [
+    "Automated CI/CD Pipeline",
+    "GitHub Webhook Integration",
+    "Dockerized Frontend & Backend",
+    "Automatic Docker Image Deployment",
+    "AWS EC2 Hosting",
+    "Zero Manual Deployment",
+  ];
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="app">
+
+      {/* Hero Section */}
+
+      <header className="hero">
+        <h1>🚀 DevOps CI/CD Automation Platform</h1>
+
+        <p>
+          End-to-End Deployment Pipeline using React, Node.js, Docker,
+          Jenkins, GitHub & AWS EC2
+        </p>
+
+        <div className="production">
+          <span className="green-dot"></span>
+          Production Environment - Healthy
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+      </header>
+
+      {/* Status Cards */}
+
+      <section className="cards">
+
+        {statusCards.map((card, index) => (
+
+          <div className="card" key={index}>
+
+            <div className="icon">
+              {card.icon}
+            </div>
+
+            <h3>{card.title}</h3>
+
+            <p>{card.status}</p>
+
+          </div>
+
+        ))}
+
+      </section>
+
+      {/* Pipeline */}
+
+      <section className="pipeline">
+
+        <h2>⚙️ CI/CD Pipeline Workflow</h2>
+
+        <div className="pipeline-flow">
+
+          <div className="step">
+            <span>🐙</span>
+            <h4>GitHub</h4>
+          </div>
+
+          <div className="arrow">➜</div>
+
+          <div className="step">
+            <span>⚙️</span>
+            <h4>Jenkins</h4>
+          </div>
+
+          <div className="arrow">➜</div>
+
+          <div className="step">
+            <span>🐳</span>
+            <h4>Docker Build</h4>
+          </div>
+
+          <div className="arrow">➜</div>
+
+          <div className="step">
+            <span>📦</span>
+            <h4>Docker Hub</h4>
+          </div>
+
+          <div className="arrow">➜</div>
+
+          <div className="step">
+            <span>☁️</span>
+            <h4>AWS EC2</h4>
+          </div>
+
+          <div className="arrow">➜</div>
+
+          <div className="step">
+            <span>🌍</span>
+            <h4>Production</h4>
+          </div>
+
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+
+      </section>
+
+      {/* Metrics */}
+
+      <section className="metrics">
+
+        <div className="metric-card">
+          <h3>CPU Usage</h3>
+          <p>18%</p>
+        </div>
+
+        <div className="metric-card">
+          <h3>Memory</h3>
+          <p>42%</p>
+        </div>
+
+        <div className="metric-card">
+          <h3>Containers</h3>
+          <p>2 Running</p>
+        </div>
+
+        <div className="metric-card">
+          <h3>Environment</h3>
+          <p>Production</p>
+        </div>
+
+      </section>
+
+      {/* Technology Stack */}
+
+      <section className="tech">
+
+        <h2>🛠 Technology Stack</h2>
+
+        <div className="tech-grid">
+
+          {technologies.map((tech, index) => (
+
+            <div className="tech-card" key={index}>
+              {tech}
+            </div>
+
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* Highlights */}
+
+      <section className="highlights">
+
+        <h2>📋 Project Highlights</h2>
+
+        <ul>
+
+          {highlights.map((item, index) => (
+
+            <li key={index}>
+              ✅ {item}
+            </li>
+
+          ))}
+
+        </ul>
+
+      </section>
+
+      {/* API Button */}
+
+      <section className="api">
+
+        <a
+          href="http://54.224.216.238:3000/api"
+          target="_blank"
+          rel="noreferrer"
         >
-          Count is {count}
-        </button>
+          View Backend API
+        </a>
+
       </section>
 
-      <div className="ticks"></div>
+      {/* Footer */}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <footer>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <p>Built by Rutuja Tandel</p>
+
+        <p>
+          DevOps Engineer Portfolio Project
+        </p>
+
+      </footer>
+
+    </div>
+  );
 }
 
-export default App
+export default App;
