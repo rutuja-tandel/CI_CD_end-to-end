@@ -2,8 +2,8 @@ pipeline {
     agent any
 
     environment {
-        CLIENT_IMAGE = "leefninja/jenkins-client"
-        SERVER_IMAGE = "leefninja/jenkins-server"
+        CLIENT_IMAGE = "leefninja/jenkinsclient"
+        SERVER_IMAGE = "leefninja/jenkinsserver"
         EC2_IP = "54.224.216.238"
     }
 

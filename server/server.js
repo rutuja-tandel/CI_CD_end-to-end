@@ -11,7 +11,7 @@ app.get("/", (req, res) => {
 
 app.get("/api", (req, res) => {
     res.json({
-        message: "Hello from Backend!"
+        message: "Hello from Jenkins CI/CD"
     });
 });
 
