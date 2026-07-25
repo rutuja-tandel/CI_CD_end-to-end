@@ -36,7 +36,8 @@ function App() {
       {/* Hero Section */}
 
       <header className="hero">
-        <h1>🚀 Devloped by Rutuja Tandel</h1>
+        <h1>🚀 DevOps CICD Project</h1>
+
 
         <p>
           End-to-End Deployment Pipeline using React, Node.js, Docker,
